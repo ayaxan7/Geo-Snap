@@ -803,6 +803,7 @@ class CameraViewModel @Inject constructor(
     private fun stopRecordingTimer() {
         recordingElapsedJob?.cancel()
         recordingElapsedJob = null
+        _uiState.update { it.copy(recordingElapsedMs = 0L) }
     }
 
     override fun onCleared() {

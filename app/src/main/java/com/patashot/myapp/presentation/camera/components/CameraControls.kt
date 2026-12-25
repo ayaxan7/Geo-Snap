@@ -30,6 +30,7 @@ import com.patashot.myapp.R
 import com.patashot.myapp.presentation.camera.CameraMode
 import com.patashot.myapp.presentation.camera.CameraUiState
 import com.patashot.myapp.ui.theme.PrimaryGreen
+import java.util.Locale
 
 @Composable
 fun CameraTopBar(
@@ -219,4 +220,32 @@ private fun CaptureButton(
             )
         }
     }
+}
+
+@Composable
+fun RecordingTimestampPill(
+    elapsedMs: Long,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .background(Color(0xFFD32F2F), CircleShape)
+            .padding(horizontal = 10.dp, vertical = 3.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = formatRecordingDuration(elapsedMs),
+            color = Color.White,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            style = androidx.compose.ui.text.TextStyle(fontFeatureSettings = "tnum")
+        )
+    }
+}
+
+internal fun formatRecordingDuration(elapsedMs: Long): String {
+    val totalSeconds = elapsedMs.coerceAtLeast(0L) / 1000L
+    val minutes = totalSeconds / 60L
+    val seconds = totalSeconds % 60L
+    return String.format(Locale.US, "%02d:%02d", minutes, seconds)
 }

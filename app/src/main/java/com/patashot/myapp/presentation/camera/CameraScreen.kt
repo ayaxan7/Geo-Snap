@@ -60,6 +60,7 @@ import com.patashot.myapp.R
 import com.patashot.myapp.presentation.camera.components.CameraBottomControls
 import com.patashot.myapp.presentation.camera.components.CameraTopBar
 import com.patashot.myapp.presentation.camera.components.CountdownOverlay
+import com.patashot.myapp.presentation.camera.components.RecordingTimestampPill
 import com.patashot.myapp.presentation.camera.components.TimerWheelPicker
 import com.patashot.myapp.presentation.sharing.shareMediaChooser
 
@@ -208,19 +209,27 @@ fun CameraScreen(
             }
 
             // Top bar overlay
-            CameraTopBar(
-                mode = currentMode,
-                flashEnabled = uiState.flashEnabled,
-                hasFlash = uiState.hasFlash,
-                onBack = onBack,
-                onFlash = viewModel::toggleFlash,
-                onTemplatesClick = onTemplatesClick,
-                onTimerClick = { showTimerPicker = true },
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.TopCenter)
-                    .windowInsetsPadding(WindowInsets.systemBars)
-            )
+                    .windowInsetsPadding(WindowInsets.systemBars),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                CameraTopBar(
+                    mode = currentMode,
+                    flashEnabled = uiState.flashEnabled,
+                    hasFlash = uiState.hasFlash,
+                    onBack = onBack,
+                    onFlash = viewModel::toggleFlash,
+                    onTemplatesClick = onTemplatesClick,
+                    onTimerClick = { showTimerPicker = true }
+                )
+
+                if (currentMode == CameraMode.VIDEO && uiState.isRecording) {
+                    RecordingTimestampPill(elapsedMs = uiState.recordingElapsedMs)
+                }
+            }
 
             // Bottom overlays: location card above the controls
             Column(
